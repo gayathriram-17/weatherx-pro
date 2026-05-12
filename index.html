@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherX Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="manifest.json">
+    
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3c72">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="app-container">
+
+    <div class="top-bar">
+        <h1>🌦 WeatherX Pro</h1>
+        <button id="themeToggle">🌙</button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="city" placeholder="Search city...">
+
+        <button onclick="getWeather()">Search</button>
+
+        <button onclick="getLocation()">📍</button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+        <div class="loader"></div>
+        <p>Fetching weather...</p>
+    </div>
+
+    <div id="weatherCard" class="weather-card hidden">
+<div class="main-weather">
+            <div>
+                <h2 id="cityName"></h2>
+                <p id="date"></p>
+                <h1 id="temp"></h1>
+                <p id="description"></p>
+            </div>
+
+            <img id="icon" src="" alt="weather">
+        </div>
+
+        <div class="weather-details">
+            <div class="detail-card">
+                <h3>Humidity</h3>
+                <p id="humidity"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Wind</h3>
+                <p id="wind"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Feels Like</h3>
+                <p id="feels"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Pressure</h3>
+                <p id="pressure"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Sunrise</h3>
+                <p id="sunrise"></p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Sunset</h3>
+                <p id="sunset"></p>
+            </div>
+            </div>
+
+        <div class="aqi-box">
+            <h3>Air Quality Index</h3>
+            <p id="aqi"></p>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="tempChart"></canvas>
+        </div>
+
+        <h2 class="forecast-title">5-Day Forecast</h2>
+
+        <div id="forecast" class="forecast"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
